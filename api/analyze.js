@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   const channelId = process.env.THINGSPEAK_CHANNEL_ID;
   const readApiKey = process.env.THINGSPEAK_READ_API_KEY;
   const geminiApiKey = process.env.GEMINI_API_KEY;
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 
   if (!channelId || !geminiApiKey) {
     return res.status(500).json({
