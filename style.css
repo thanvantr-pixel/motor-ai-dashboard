@@ -693,23 +693,23 @@ footer {
 
 .status-healthy {
   color: #20d69a;
-  background: #073b2b;
+  background: transparent;
   border: 1px solid transparent;
-  box-shadow: 0 0 14px rgba(32, 214, 154, .08);
+  box-shadow: none;
 }
 
 .status-warning {
   color: #ffc247;
-  background: #493512;
+  background: transparent;
   border: 1px solid transparent;
-  box-shadow: 0 0 14px rgba(255, 194, 71, .08);
+  box-shadow: none;
 }
 
 .status-critical {
   color: #ff7777;
-  background: #4a2025;
+  background: transparent;
   border: 1px solid transparent;
-  box-shadow: 0 0 14px rgba(255, 92, 92, .08);
+  box-shadow: none;
 }
 
 .status-neutral {
