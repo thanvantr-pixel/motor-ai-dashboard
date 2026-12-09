@@ -37,9 +37,10 @@ function getSensorStatus(sensor, rawValue) {
   const limits = SENSOR_LIMITS[sensor];
 
   if (sensor === 'rpm') {
+    // RPM has no permanent Healthy badge; show a badge only above the critical limit.
     return value > limits.critical
       ? { label: 'CRITICAL', level: 'critical' }
-      : { label: 'HEALTHY', level: 'healthy' };
+      : null;
   }
 
   if (value > limits.critical) {
@@ -58,6 +59,15 @@ function updateSensorStatus(elementId, sensor, value) {
   if (!element) return;
 
   const status = getSensorStatus(sensor, value);
+
+  if (!status) {
+    element.textContent = '';
+    element.className = '';
+    element.hidden = true;
+    return;
+  }
+
+  element.hidden = false;
   element.textContent = status.label;
   element.className = `status-badge status-${status.level}`;
 }
