@@ -15,6 +15,60 @@ function formatNumber(value, digits = 2) {
   return Number.isFinite(number) ? number.toFixed(digits) : '—';
 }
 
+// Three-level sensor health classification.
+// Thresholds are configurable here and should be validated against motor specifications.
+const SENSOR_LIMITS = {
+  temperature: { warning: 35, critical: 45 },
+  vibration: { warning: 0.50, critical: 1.00 },
+  current: { warning: 2.60, critical: 3.00 },
+  rpm: { critical: 3000 }
+};
+
+function getSensorStatus(sensor, rawValue) {
+  if (rawValue === null || rawValue === undefined || rawValue === '') {
+    return { label: 'NO DATA', level: 'neutral' };
+  }
+
+  const value = Number(rawValue);
+  if (!Number.isFinite(value)) {
+    return { label: 'NO DATA', level: 'neutral' };
+  }
+
+  const limits = SENSOR_LIMITS[sensor];
+
+  if (sensor === 'rpm') {
+    return value > limits.critical
+      ? { label: 'CRITICAL', level: 'critical' }
+      : { label: 'HEALTHY', level: 'healthy' };
+  }
+
+  if (value > limits.critical) {
+    return { label: 'CRITICAL', level: 'critical' };
+  }
+
+  if (value >= limits.warning) {
+    return { label: 'WARNING', level: 'warning' };
+  }
+
+  return { label: 'HEALTHY', level: 'healthy' };
+}
+
+function updateSensorStatus(elementId, sensor, value) {
+  const element = $(elementId);
+  if (!element) return;
+
+  const status = getSensorStatus(sensor, value);
+  element.textContent = status.label;
+  element.className = `status-badge status-${status.level}`;
+}
+
+function updateAllSensorStatuses(reading) {
+  updateSensorStatus('temperature-status', 'temperature', reading.field1);
+  updateSensorStatus('vibration-status', 'vibration', reading.field2);
+  updateSensorStatus('current-status', 'current', reading.field3);
+  updateSensorStatus('rpm-status', 'rpm', reading.field4);
+}
+
 function formatTime(value) {
   if (!value) return '—';
 
@@ -255,6 +309,9 @@ async function loadData() {
 
     $('rpm-value').textContent =
       formatNumber(latest.field4, 0);
+
+    // Update live health badges from the same latest ThingSpeak reading.
+    updateAllSensorStatuses(latest);
 
     // Prepare graph labels
     const labels = feeds.map(feed =>
