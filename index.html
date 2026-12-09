@@ -41,7 +41,7 @@
           <small id="side-status">Waiting for data</small>
         </div>
       </div>
-      <small class="side-foot">INDUSTRIAL MONITORING · V1.3</small>
+      <small class="side-foot">INDUSTRIAL MONITORING · V1.4</small>
     </div>
   </aside>
 
@@ -49,8 +49,9 @@
 
     <header class="topbar">
       <div>
-        <div class="eyebrow">MOTOR MONITORING / ESP32-01</div>
-        <h1>Overview</h1>
+        <div class="eyebrow">INDUSTRIAL CONDITION MONITORING</div>
+        <h1>MOTOR HEALTH MONITORING</h1>
+        <p class="topbar-subtitle">ESP32 · MPU6050 · DS18B20 · ACS712</p>
       </div>
       <div class="top-actions">
         <span class="cloud-pill">
@@ -61,16 +62,19 @@
       </div>
     </header>
 
-    <section class="welcome-row" id="overview">
-      <div>
-        <p class="eyebrow">LIVE EQUIPMENT HEALTH</p>
-        <h2>Good afternoon, <span>Motor Monitor</span></h2>
-        <p class="muted">Here is the latest condition of your connected motor.</p>
+    <section class="equipment-header" id="overview">
+      <div class="equipment-identity">
+        <span class="equipment-label">EQUIPMENT ID</span>
+        <h2>MTR-001 <span>· DC GEAR MOTOR</span></h2>
+        <p>Connected monitoring unit</p>
       </div>
-      <div class="updated-box">
-        <span class="muted">LAST RECEIVED</span>
-        <b id="last-updated">Waiting for first reading…</b>
-        <small>Auto refresh · 20 seconds</small>
+      <div class="equipment-status">
+        <span class="equipment-label">MONITORING STATUS</span>
+        <span class="system-online"><span class="pulse-dot"></span> SYSTEM ONLINE</span>
+        <div class="equipment-last-update">
+          <span>LAST UPDATE</span>
+          <b id="last-updated">Waiting for first reading…</b>
+        </div>
       </div>
     </section>
 
