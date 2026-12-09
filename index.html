@@ -19,7 +19,22 @@
 </head>
 
 <body>
-<div class="app-shell">
+<section class="login-screen" id="login-screen">
+  <form class="login-card" id="login-form">
+    <div class="login-brand"><span class="login-brand-mark">⌁</span><span>circu<span>link</span></span></div>
+    <p class="login-eyebrow">INDUSTRIAL MONITORING SYSTEM</p>
+    <h1>Administrator sign in</h1>
+    <p class="login-description">Sign in to access the motor health dashboard.</p>
+    <label for="login-username">USERNAME</label>
+    <input id="login-username" name="username" type="text" autocomplete="username" required maxlength="80" placeholder="Enter username">
+    <label for="login-password">PASSWORD</label>
+    <input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="200" placeholder="Enter password">
+    <p class="login-error" id="login-error" role="alert" hidden></p>
+    <button class="login-submit" id="login-submit" type="submit">SIGN IN</button>
+    <p class="login-footnote">Authorized access only</p>
+  </form>
+</section>
+<div class="app-shell" id="app-shell" hidden>
 
   <aside class="sidebar">
     <a class="brand" href="#top">
@@ -41,7 +56,7 @@
           <small id="side-status">Waiting for data</small>
         </div>
       </div>
-      <small class="side-foot">INDUSTRIAL MONITORING · V1.4</small>
+      <small class="side-foot">INDUSTRIAL MONITORING · V1.5</small>
     </div>
   </aside>
 
@@ -58,6 +73,7 @@
           <span class="pulse-dot"></span> ThingSpeak
         </span>
         <button class="icon-button" id="refresh-btn" title="Refresh">↻</button>
+        <button class="logout-button" id="logout-btn" type="button">LOG OUT</button>
         <div class="avatar">M</div>
       </div>
     </header>
