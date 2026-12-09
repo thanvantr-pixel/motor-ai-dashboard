@@ -111,6 +111,7 @@
       <article class="metric-card">
         <div class="metric-top">
           <span>Motor Speed</span>
+          <span class="status-badge status-neutral" id="rpm-status">NO DATA</span>
           <span class="metric-icon green">RPM</span>
         </div>
         <div class="metric-value">
@@ -136,7 +137,10 @@
             <h3>Temperature</h3>
             <p class="muted">Thermal trend · °C</p>
           </div>
-          <span class="chart-tag cyan-tag">DS18B20</span>
+          <div class="sensor-heading-right">
+            <span class="status-badge status-neutral" id="temperature-status">NO DATA</span>
+            <span class="chart-tag cyan-tag">DS18B20</span>
+          </div>
         </div>
         <div class="chart-wrap">
           <canvas id="temperature-chart"></canvas>
@@ -149,7 +153,10 @@
             <h3>Vibration</h3>
             <p class="muted">Acceleration index · G</p>
           </div>
-          <span class="chart-tag violet-tag">MPU6050</span>
+          <div class="sensor-heading-right">
+            <span class="status-badge status-neutral" id="vibration-status">NO DATA</span>
+            <span class="chart-tag violet-tag">MPU6050</span>
+          </div>
         </div>
         <div class="chart-wrap">
           <canvas id="vibration-chart"></canvas>
@@ -162,7 +169,10 @@
             <h3>Motor Current</h3>
             <p class="muted">Electrical load · A</p>
           </div>
-          <span class="chart-tag amber-tag">ACS712</span>
+          <div class="sensor-heading-right">
+            <span class="status-badge status-neutral" id="current-status">NO DATA</span>
+            <span class="chart-tag amber-tag">ACS712</span>
+          </div>
         </div>
         <div class="chart-wrap">
           <canvas id="current-chart"></canvas>
