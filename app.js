@@ -198,10 +198,11 @@ function renderReadings(feeds) {
     return;
   }
 
+  // Show every reading returned by the API (currently the latest 30),
+  // newest first, so the user can scroll through the history.
   body.innerHTML = feeds
     .slice()
     .reverse()
-    .slice(0, 10)
     .map(feed => `
       <tr>
         <td>${formatTime(feed.created_at)}</td>
