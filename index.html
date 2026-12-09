@@ -1,55 +1,239 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0b1220" />
-  <title>ESP32 • IoT Monitor</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f6f8">
+  <title>Circulink | Motor Health Dashboard</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script defer src="/app.js"></script>
 </head>
+
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#top"><span class="brand-mark">⌁</span><span>circu<span class="brand-accent">link</span></span></a>
-      <div class="side-label">WORKSPACE</div>
-      <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
-      <a class="nav-item" href="#analytics"><span>⌁</span> Analytics</a>
-      <a class="nav-item" href="#readings"><span>▤</span> Readings</a>
-      <div class="sidebar-bottom"><div class="device-mini"><span class="pulse-dot"></span><div><b>ESP32 device</b><small id="side-status">Waiting for data</small></div></div><small class="side-foot">IOT MONITORING · V1.0</small></div>
-    </aside>
+<div class="app-shell">
 
-    <main class="main-content" id="top">
-      <header class="topbar"><div><div class="eyebrow">DEVICE / ESP32-01</div><h1>Overview</h1></div><div class="top-actions"><span class="cloud-pill"><span class="pulse-dot"></span> Cloud connected</span><button class="icon-button" id="refresh-btn" title="Refresh data" aria-label="Refresh data">↻</button><div class="avatar">E</div></div></header>
+  <aside class="sidebar">
+    <a class="brand" href="#top">
+      <span class="brand-mark">⌁</span>
+      <span>circu<span class="brand-accent">link</span></span>
+    </a>
 
-      <section class="welcome-row" id="overview"><div><p class="eyebrow">REAL-TIME MONITORING</p><h2>Your motor, <span>at a glance.</span></h2><p class="muted">Live measurements collected from your ESP32 through ThingSpeak.</p></div><div class="updated-box"><span class="muted">LAST RECEIVED</span><b id="last-updated">Waiting for first reading…</b><small id="refresh-label">Auto refresh: 20 seconds</small></div></section>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav-item active" href="#overview">▦ &nbsp; Overview</a>
+    <a class="nav-item" href="#analytics">⌁ &nbsp; Analytics</a>
+    <a class="nav-item" href="#readings">▤ &nbsp; Readings</a>
+    <a class="nav-item" href="#ai-analysis">✧ &nbsp; AI Insights</a>
 
-      <section class="metrics-grid" aria-label="Current measurements">
-        <article class="metric-card"><div class="metric-top"><span>Temperature</span><span class="metric-icon cyan">°</span></div><div class="metric-value"><strong id="temperature-value">—</strong><span>°C</span></div><div class="metric-foot"><span class="metric-indicator"></span> Latest measurement</div></article>
-        <article class="metric-card"><div class="metric-top"><span>Vibration</span><span class="metric-icon violet">〰</span></div><div class="metric-value"><strong id="vibration-value">—</strong><span>G</span></div><div class="metric-foot"><span class="metric-indicator"></span> Latest measurement</div></article>
-        <article class="metric-card"><div class="metric-top"><span>Current</span><span class="metric-icon amber">↯</span></div><div class="metric-value"><strong id="current-value">—</strong><span>A</span></div><div class="metric-foot"><span class="metric-indicator"></span> Latest measurement</div></article>
-        <article class="metric-card"><div class="metric-top"><span>Motor speed</span><span class="metric-icon green">RPM</span></div><div class="metric-value"><strong id="rpm-value">—</strong><span>RPM</span></div><div class="metric-foot"><span class="metric-indicator"></span> Latest measurement</div></article>
-      </section>
+    <div class="sidebar-bottom">
+      <div class="device-mini">
+        <span class="pulse-dot"></span>
+        <div>
+          <b>ESP32 Device</b>
+          <small id="side-status">Waiting for data</small>
+        </div>
+      </div>
+      <small class="side-foot">INDUSTRIAL MONITORING · V1.0</small>
+    </div>
+  </aside>
 
-      <section class="charts-grid" id="analytics">
-        <article class="panel chart-panel"><div class="panel-heading"><div><h3>Temperature trend</h3><p class="muted">Recent readings · °C</p></div><span class="chart-tag cyan-tag">TEMPERATURE</span></div><div class="chart-wrap"><canvas id="temperature-chart"></canvas></div></article>
-        <article class="panel chart-panel"><div class="panel-heading"><div><h3>Vibration trend</h3><p class="muted">Recent readings · G</p></div><span class="chart-tag violet-tag">VIBRATION</span></div><div class="chart-wrap"><canvas id="vibration-chart"></canvas></div></article>
-      </section>
+  <main class="main-content" id="top">
 
-      <section class="panel ai-panel" id="ai-analysis">
-        <div class="panel-heading"><div><h3><span class="ai-spark">✦</span> AI circuit analysis</h3><p class="muted">Ask AI to interpret recent measurements from your ThingSpeak channel</p></div><span class="chart-tag ai-tag">GENERATIVE AI</span></div>
-        <div class="ai-controls"><input id="ai-question" type="text" maxlength="500" placeholder="Example: Is vibration increasing? Is the motor temperature trending upward?" aria-label="Question for AI analysis"><button id="ai-analyze-btn" class="ai-button" type="button">✦ Analyse with AI</button></div>
-        <div id="ai-result" class="ai-result" aria-live="polite"><div class="ai-placeholder">Your AI-generated circuit analysis will appear here. This is an advisory explanation, not a safety protection system.</div></div>
-      </section>
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">MOTOR MONITORING / ESP32-01</div>
+        <h1>Overview</h1>
+      </div>
+      <div class="top-actions">
+        <span class="cloud-pill">
+          <span class="pulse-dot"></span> ThingSpeak
+        </span>
+        <button class="icon-button" id="refresh-btn" title="Refresh">↻</button>
+        <div class="avatar">M</div>
+      </div>
+    </header>
 
-      <section class="panel readings-panel" id="readings"><div class="panel-heading"><div><h3>Recent readings</h3><p class="muted">Latest data points received from ThingSpeak</p></div><span class="table-count" id="reading-count">0 records</span></div><div class="table-scroll"><table><thead><tr><th>TIME</th><th>TEMPERATURE</th><th>VIBRATION</th><th>CURRENT</th><th>RPM</th></tr></thead><tbody id="readings-body"><tr><td colspan="5" class="empty-cell">Waiting for data from ThingSpeak…</td></tr></tbody></table></div></section>
-      <footer><span>Motor Monitor · ESP32 IoT Dashboard</span><span>Data provided by ThingSpeak</span></footer>
-      <div class="toast" id="toast" role="status"></div>
-    </main>
-  </div>
+    <section class="welcome-row" id="overview">
+      <div>
+        <p class="eyebrow">LIVE EQUIPMENT HEALTH</p>
+        <h2>Good afternoon, <span>Motor Monitor</span></h2>
+        <p class="muted">Here is the latest condition of your connected motor.</p>
+      </div>
+      <div class="updated-box">
+        <span class="muted">LAST RECEIVED</span>
+        <b id="last-updated">Waiting for first reading…</b>
+        <small>Auto refresh · 20 seconds</small>
+      </div>
+    </section>
+
+    <section class="metrics-grid">
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Temperature</span>
+          <span class="metric-icon cyan">°C</span>
+        </div>
+        <div class="metric-value">
+          <strong id="temperature-value">—</strong><span>°C</span>
+        </div>
+        <div class="metric-foot">● Latest sensor reading</div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Vibration</span>
+          <span class="metric-icon violet">〰</span>
+        </div>
+        <div class="metric-value">
+          <strong id="vibration-value">—</strong><span>G</span>
+        </div>
+        <div class="metric-foot">● Latest sensor reading</div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Motor Current</span>
+          <span class="metric-icon amber">↯</span>
+        </div>
+        <div class="metric-value">
+          <strong id="current-value">—</strong><span>A</span>
+        </div>
+        <div class="metric-foot">● Latest sensor reading</div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Motor Speed</span>
+          <span class="metric-icon green">RPM</span>
+        </div>
+        <div class="metric-value">
+          <strong id="rpm-value">—</strong><span>RPM</span>
+        </div>
+        <div class="metric-foot">● Latest speed reading</div>
+      </article>
+    </section>
+
+    <section class="section-heading" id="analytics">
+      <div>
+        <h2>Sensor Analytics</h2>
+        <p class="muted">Historical trends from your ThingSpeak channel</p>
+      </div>
+      <span class="live-label">● LIVE DATA</span>
+    </section>
+
+    <section class="charts-grid">
+
+      <article class="panel chart-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Temperature</h3>
+            <p class="muted">Thermal trend · °C</p>
+          </div>
+          <span class="chart-tag cyan-tag">DS18B20</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="temperature-chart"></canvas>
+        </div>
+      </article>
+
+      <article class="panel chart-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Vibration</h3>
+            <p class="muted">Acceleration index · G</p>
+          </div>
+          <span class="chart-tag violet-tag">MPU6050</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="vibration-chart"></canvas>
+        </div>
+      </article>
+
+      <article class="panel chart-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Motor Current</h3>
+            <p class="muted">Electrical load · A</p>
+          </div>
+          <span class="chart-tag amber-tag">ACS712</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="current-chart"></canvas>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="panel ai-panel" id="ai-analysis">
+      <div class="panel-heading">
+        <div>
+          <h3><span class="ai-spark">✦</span> Generative AI Insights</h3>
+          <p class="muted">Ask AI to interpret recent motor measurements</p>
+        </div>
+        <span class="chart-tag ai-tag">AI ASSISTANT</span>
+      </div>
+
+      <div class="ai-controls">
+        <input
+          id="ai-question"
+          type="text"
+          maxlength="500"
+          placeholder="Are the temperature and vibration readings normal?"
+          aria-label="Question for AI analysis">
+        <button id="ai-analyze-btn" class="ai-button" type="button">
+          ✦ Analyse readings
+        </button>
+      </div>
+
+      <div id="ai-result" class="ai-result" aria-live="polite">
+        <div class="ai-placeholder">
+          Your AI-generated equipment analysis will appear here.
+        </div>
+      </div>
+    </section>
+
+    <section class="panel readings-panel" id="readings">
+      <div class="panel-heading">
+        <div>
+          <h3>Recent Readings</h3>
+          <p class="muted">Latest records received from ThingSpeak</p>
+        </div>
+        <span class="table-count" id="reading-count">0 records</span>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>TIME</th>
+              <th>TEMPERATURE</th>
+              <th>VIBRATION</th>
+              <th>CURRENT</th>
+              <th>RPM</th>
+            </tr>
+          </thead>
+          <tbody id="readings-body">
+            <tr>
+              <td colspan="5" class="empty-cell">Waiting for data…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>Circulink · Industrial Motor Health</span>
+      <span>Live data provided by ThingSpeak</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status"></div>
+
+  </main>
+</div>
 </body>
 </html>
