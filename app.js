@@ -457,25 +457,81 @@ async function runAIAnalysis() {
   }
 }
 
-// Start dashboard
-document.addEventListener('DOMContentLoaded', () => {
+// Authentication and dashboard startup
+let dashboardStarted = false;
+
+function startDashboard() {
+  if (dashboardStarted) return;
+  dashboardStarted = true;
+
+  $('login-screen').hidden = true;
+  $('app-shell').hidden = false;
 
   createCharts();
-
   $('refresh-btn').addEventListener('click', loadData);
-
-  $('ai-analyze-btn').addEventListener(
-    'click',
-    runAIAnalysis
-  );
+  $('ai-analyze-btn').addEventListener('click', runAIAnalysis);
 
   $('ai-question').addEventListener('keydown', event => {
-    if (event.key === 'Enter') {
-      runAIAnalysis();
-    }
+    if (event.key === 'Enter') runAIAnalysis();
   });
 
   loadData();
-
   setInterval(loadData, REFRESH_MS);
+}
+
+async function checkSession() {
+  try {
+    const response = await fetch('/api/session', { cache: 'no-store' });
+    const result = await response.json();
+    if (response.ok && result.authenticated) {
+      startDashboard();
+    } else {
+      $('login-screen').hidden = false;
+      $('app-shell').hidden = true;
+    }
+  } catch {
+    $('login-screen').hidden = false;
+    $('app-shell').hidden = true;
+    $('login-error').textContent = 'Unable to verify your session. Please try again.';
+    $('login-error').hidden = false;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  $('login-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = $('login-submit');
+    const error = $('login-error');
+    button.disabled = true;
+    button.textContent = 'SIGNING IN…';
+    error.hidden = true;
+
+    try {
+      const response = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: $('login-username').value,
+          password: $('login-password').value
+        })
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Sign in failed.');
+      $('login-form').reset();
+      startDashboard();
+    } catch (err) {
+      error.textContent = err.message;
+      error.hidden = false;
+    } finally {
+      button.disabled = false;
+      button.textContent = 'SIGN IN';
+    }
+  });
+
+  $('logout-btn').addEventListener('click', async () => {
+    await fetch('/api/logout', { method: 'POST' });
+    window.location.reload();
+  });
+
+  checkSession();
 });
