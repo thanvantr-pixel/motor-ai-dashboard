@@ -1,5 +1,5 @@
 import { timingSafeEqual } from 'node:crypto';
-import { createSessionToken, setSessionCookie } from './_auth.js';
+import { createSessionToken, setSessionCookie } from '../lib/auth.js';
 
 function safeEqual(a, b) {
   const left = Buffer.from(String(a));
