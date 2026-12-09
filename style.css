@@ -563,3 +563,75 @@ footer {
   .readings-panel { margin-top: 11px; }
   footer { gap: 8px; flex-direction: column; }
 }
+
+
+/* Professional AI analysis typography */
+.ai-result {
+  padding: 22px 24px;
+  background: #ffffff;
+  border: 1px solid #e7ece9;
+  border-radius: 12px;
+}
+
+.ai-response-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #34433c;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ai-response-text h1,
+.ai-response-text h2,
+.ai-response-text h3 {
+  font-family: 'Manrope', sans-serif;
+  color: #203b33;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 22px 0 10px;
+}
+
+.ai-response-text h1 { font-size: 21px; }
+.ai-response-text h2 { font-size: 18px; }
+.ai-response-text h3 { font-size: 16px; }
+
+.ai-response-text p { margin: 10px 0 14px; }
+
+.ai-response-text strong {
+  color: #176f59;
+  font-weight: 700;
+}
+
+.ai-response-text ul,
+.ai-response-text ol {
+  padding-left: 23px;
+  margin: 10px 0 17px;
+}
+
+.ai-response-text li {
+  padding-left: 4px;
+  margin-bottom: 8px;
+}
+
+.ai-response-text hr {
+  border: 0;
+  border-top: 1px solid #e8eeea;
+  margin: 20px 0;
+}
+
+.ai-response-text blockquote {
+  margin: 14px 0;
+  padding: 12px 16px;
+  background: #f1f8f4;
+  border-left: 3px solid #16866e;
+  border-radius: 5px;
+  color: #53645a;
+}
+
+.ai-meta {
+  font-size: 10px;
+  line-height: 1.6;
+  color: #89958e;
+  margin-top: 20px;
+}
