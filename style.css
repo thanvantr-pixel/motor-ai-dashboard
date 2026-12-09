@@ -440,7 +440,38 @@ body {
 
 .table-scroll {
   overflow-x: auto;
+  overflow-y: auto;
+  max-height: 460px;
   margin-top: 12px;
+  border-radius: 8px;
+}
+
+/* Keep column labels visible while scrolling through older readings */
+.table-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #ffffff;
+}
+
+/* Make the history area easy to scroll on desktop and touch devices */
+.table-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd8d0 #f4f7f5;
+}
+
+.table-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  background: #cbd8d0;
+  border-radius: 8px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  background: #f4f7f5;
 }
 
 table {
