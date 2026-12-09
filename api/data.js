@@ -1,5 +1,5 @@
 
-import { requireAuth } from './_auth.js';
+import { requireAuth } from '../lib/auth.js';
 
 export default async function handler(req, res) {
   if (!requireAuth(req)) {
