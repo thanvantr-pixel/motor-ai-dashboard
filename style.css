@@ -845,3 +845,136 @@ footer {
   .equipment-header { flex-direction: column; }
   .equipment-status { align-items: flex-start; text-align: left; }
 }
+
+
+/* V1.5 — username/password administrator login */
+.login-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #f1f4f6;
+}
+
+.login-screen[hidden], .app-shell[hidden] { display: none !important; }
+
+.login-card {
+  width: min(100%, 390px);
+  padding: 34px;
+  background: #fff;
+  border: 1px solid #e2e9e5;
+  border-radius: 16px;
+  box-shadow: 0 18px 55px rgba(25, 48, 39, .09);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #20352d;
+  font: 800 25px 'Manrope', sans-serif;
+}
+
+.login-brand > span:last-child > span { color: #16866e; }
+
+.login-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #203b33;
+  color: #8be0bd;
+  font-size: 27px;
+}
+
+.login-eyebrow {
+  margin: 22px 0 7px;
+  color: #16866e;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.login-card h1 {
+  margin: 0;
+  color: #24332c;
+  font: 800 23px 'Manrope', sans-serif;
+}
+
+.login-description {
+  margin: 8px 0 24px;
+  color: #87938d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.login-card label {
+  display: block;
+  margin: 15px 0 7px;
+  color: #69776f;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .9px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #dfe7e2;
+  border-radius: 8px;
+  background: #fbfcfb;
+  color: #25332c;
+  font: 13px 'DM Sans', sans-serif;
+  outline: none;
+}
+
+.login-card input:focus {
+  border-color: #16866e;
+  box-shadow: 0 0 0 3px rgba(22,134,110,.10);
+}
+
+.login-submit {
+  width: 100%;
+  margin-top: 22px;
+  padding: 13px;
+  border: 0;
+  border-radius: 8px;
+  background: #16866e;
+  color: #fff;
+  font: 800 10px 'DM Sans', sans-serif;
+  letter-spacing: .8px;
+  cursor: pointer;
+}
+
+.login-submit:disabled { opacity: .65; cursor: wait; }
+
+.login-error {
+  margin: 12px 0 0;
+  color: #bd3f3f;
+  font-size: 11px;
+}
+
+.login-footnote {
+  margin: 20px 0 0;
+  color: #9aa59f;
+  font-size: 10px;
+  text-align: center;
+}
+
+.logout-button {
+  padding: 8px 10px;
+  border: 1px solid #dfe7e2;
+  border-radius: 7px;
+  background: #fff;
+  color: #68776f;
+  font: 700 8px 'DM Sans', sans-serif;
+  letter-spacing: .5px;
+  cursor: pointer;
+}
+
+.logout-button:hover { border-color: #16866e; color: #16866e; }
+
+@media (max-width: 480px) {
+  .login-card { padding: 26px 22px; }
+}
