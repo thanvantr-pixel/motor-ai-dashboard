@@ -1,5 +1,10 @@
 
+import { requireAuth } from './_auth.js';
+
 export default async function handler(req, res) {
+  if (!requireAuth(req)) {
+    return res.status(401).json({ error: 'Authentication required.' });
+  }
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
     return res.status(405).json({
