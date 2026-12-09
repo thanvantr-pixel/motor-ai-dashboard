@@ -692,21 +692,24 @@ footer {
 }
 
 .status-healthy {
-  color: #16845f;
-  background: #e5f5ed;
-  border: 1px solid #ccebdc;
+  color: #20d69a;
+  background: #073b2b;
+  border: 1px solid transparent;
+  box-shadow: 0 0 14px rgba(32, 214, 154, .08);
 }
 
 .status-warning {
-  color: #a96b13;
-  background: #fff3df;
-  border: 1px solid #f4dfba;
+  color: #ffc247;
+  background: #493512;
+  border: 1px solid transparent;
+  box-shadow: 0 0 14px rgba(255, 194, 71, .08);
 }
 
 .status-critical {
-  color: #bd3f3f;
-  background: #ffebeb;
-  border: 1px solid #f4cccc;
+  color: #ff7777;
+  background: #4a2025;
+  border: 1px solid transparent;
+  box-shadow: 0 0 14px rgba(255, 92, 92, .08);
 }
 
 .status-neutral {
