@@ -346,13 +346,21 @@ async function runAIAnalysis() {
       );
     }
 
-    // Display AI response safely as text
+    // Render formatted and sanitized AI response
     const content = document.createElement('div');
 
     content.className = 'ai-response-text';
 
-    content.textContent =
+    const aiText =
       payload.analysis || 'The AI returned no analysis.';
+
+    if (window.marked && window.DOMPurify) {
+      content.innerHTML = DOMPurify.sanitize(
+        marked.parse(aiText)
+      );
+    } else {
+      content.textContent = aiText;
+    }
 
     result.replaceChildren(content);
 
