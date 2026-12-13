@@ -1,0 +1,10 @@
+{
+  "appId": "com.circulink.motorhealth",
+  "appName": "Circulink",
+  "webDir": "www",
+  "server": {
+    "url": "https://motor-ai-dashboard.vercel.app",
+    "cleartext": false,
+    "androidScheme": "https"
+  }
+}
