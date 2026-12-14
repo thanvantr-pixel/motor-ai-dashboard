@@ -346,29 +346,6 @@ function renderServiceRequests() {
   }).join('');
 }
 
-function showWorkspacePage(page) {
-  const main = $('main-content');
-  const mailPage = page === 'mail';
-  Array.from(main.children).forEach(child => {
-    if (child.classList.contains('topbar') || child.classList.contains('toast')) {
-      child.hidden = false;
-    } else if (child.id === 'service-mail-panel') {
-      child.hidden = !mailPage;
-    } else {
-      child.hidden = mailPage;
-    }
-  });
-  $('nav-service-center').classList.toggle('active', !mailPage);
-  $('nav-mail-service').classList.toggle('active', mailPage);
-  if (mailPage) {
-    history.replaceState(null, '', '#service-mail-panel');
-    showWorkspacePage('mail');
-  } else {
-    history.replaceState(null, '', '#service-center');
-    $('service-center').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-}
-
 function acceptServiceRequest(key) {
   const requests = readServiceRequests();
   const item = requests.find(request => request.key === key);
@@ -592,14 +569,6 @@ function startDashboard() {
 
   createCharts();
   renderServiceRequests();
-  $('nav-service-center').addEventListener('click', event => {
-    event.preventDefault();
-    showWorkspacePage('service');
-  });
-  $('nav-mail-service').addEventListener('click', event => {
-    event.preventDefault();
-    showWorkspacePage('mail');
-  });
   $('service-notifications').addEventListener('click', event => {
     const button = event.target.closest('[data-service-action]');
     if (!button) return;
