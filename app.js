@@ -413,6 +413,7 @@ async function loadData() {
 
     // Update live health badges from the same latest ThingSpeak reading.
     updateAllSensorStatuses(latest);
+    checkCriticalServiceRequest(latest);
 
     // Prepare graph labels
     const labels = feeds.map(feed =>
@@ -559,6 +560,20 @@ function startDashboard() {
   $('app-shell').hidden = false;
 
   createCharts();
+  renderServiceRequests();
+  $('service-notifications').addEventListener('click', event => {
+    const button = event.target.closest('[data-service-action]');
+    if (!button) return;
+    if (button.dataset.serviceAction === 'accept') acceptServiceRequest(button.dataset.serviceKey);
+    if (button.dataset.serviceAction === 'decline') {
+      const requests = readServiceRequests();
+      const item = requests.find(request => request.key === button.dataset.serviceKey);
+      if (item) item.status = 'declined';
+      saveServiceRequests(requests);
+      renderServiceRequests();
+    }
+  });
+  $('send-service-mail').addEventListener('click', openGmailDraft);
   $('refresh-btn').addEventListener('click', loadData);
   $('ai-analyze-btn').addEventListener('click', runAIAnalysis);
 
