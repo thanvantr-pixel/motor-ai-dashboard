@@ -288,7 +288,7 @@ function readServiceRequests() {
 }
 
 function saveServiceRequests(items) {
-  localStorage.setItem(SERVICE_STORAGE_KEY, JSON.stringify(items.slice(-50)));
+  localStorage.setItem(SERVICE_STORAGE_KEY, JSON.stringify(items.slice(-10)));
 }
 
 function findCriticalFault(reading) {
@@ -328,7 +328,7 @@ function checkCriticalServiceRequest(reading) {
 function renderServiceRequests() {
   const list = $('service-notifications');
   if (!list) return;
-  const requests = readServiceRequests().slice().reverse();
+  const requests = readServiceRequests().slice(-10).reverse();
   if (!requests.length) {
     list.innerHTML = '<p class="service-empty">No critical service notifications. Circulink will alert you only when a critical limit is exceeded.</p>';
     return;
@@ -357,6 +357,14 @@ function acceptServiceRequest(key) {
   $('service-subject').value = 'Critical Maintenance Request – MTR-001';
   $('service-message').value = `Dear Service Team,\\n\\nCirculink has detected a critical condition in equipment MTR-001 (DC Gear Motor).\\n\\nDetected condition:\\n${faultText}\\n\\nLatest sensor readings:\\nTemperature: ${item.readings.temperature} °C\\nVibration: ${item.readings.vibration} G\\nCurrent: ${item.readings.current} A\\nRPM: ${item.readings.rpm}\\n\\nRecorded at: ${formatTime(item.createdAt)}\\n\\nPlease inspect the equipment and advise on the required maintenance.\\n\\nRegards,\\nCirculink Monitoring System`;
   $('service-mail-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+
+function clearServiceMail() {
+  $('service-recipient').value = '';
+  $('service-subject').value = 'Maintenance Request – MTR-001';
+  $('service-message').value = '';
+  showToast('Mail fields cleared.');
 }
 
 function openGmailDraft() {
@@ -574,6 +582,7 @@ function startDashboard() {
     }
   });
   $('send-service-mail').addEventListener('click', openGmailDraft);
+  $('clear-service-mail').addEventListener('click', clearServiceMail);
   $('refresh-btn').addEventListener('click', loadData);
   $('ai-analyze-btn').addEventListener('click', runAIAnalysis);
 
