@@ -237,7 +237,7 @@
         <span class="live-label">● CRITICAL ONLY</span>
       </div>
       <section class="panel service-panel">
-        <div class="panel-heading"><div><h3>Service Notifications</h3><p class="muted">Requests appear only when a sensor exceeds its critical threshold.</p></div><span class="chart-tag amber-tag">MTR-001</span></div>
+        <div class="panel-heading"><div><h3>Service Notifications</h3><p class="muted">Only critical events appear here. The latest 10 accepted or declined requests are retained on this device.</p></div><span class="chart-tag amber-tag">MTR-001</span></div>
         <div id="service-notifications" class="service-notifications"><p class="service-empty">Loading service notifications…</p></div>
       </section>
       <section class="panel service-panel" id="service-mail-panel">
@@ -249,8 +249,8 @@
           <input id="service-subject" type="text" value="Maintenance Request – MTR-001">
           <label for="service-message">MESSAGE</label>
           <textarea id="service-message" rows="9" placeholder="Accept a critical service request to prepare the email draft…"></textarea>
-          <div class="service-mail-actions"><button class="service-action accept" id="send-service-mail" type="button">Open draft in Gmail</button></div>
-          <p class="service-help">Gmail opens with the draft filled in. Review it and press Send in Gmail. Circulink never sends email automatically.</p>
+          <div class="service-mail-actions"><button class="service-action accept" id="send-service-mail" type="button">Open draft in Gmail</button><button class="service-action decline" id="clear-service-mail" type="button">Clear mail</button></div>
+          <p class="service-help">Gmail opens with the draft filled in. Review it and press Send in Gmail. After sending, return here and use Clear mail to reset the fields. Circulink cannot verify Gmail delivery automatically.</p>
         </div>
       </section>
     </section>
