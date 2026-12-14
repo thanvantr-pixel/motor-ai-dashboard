@@ -978,3 +978,27 @@ footer {
 @media (max-width: 480px) {
   .login-card { padding: 26px 22px; }
 }
+
+/* V1.6 — critical-only service center */
+.service-center { margin-top: 26px; }
+.service-panel { padding: 18px; margin-bottom: 14px; }
+.service-notifications { display: grid; gap: 10px; margin-top: 14px; }
+.service-empty { color: #89958e; font-size: 11px; line-height: 1.7; margin: 8px 0; }
+.service-notice { border: 1px solid #f0d9d5; border-left: 3px solid #c95c50; border-radius: 9px; padding: 13px; background: #fffafa; }
+.service-notice-head, .service-notice-actions, .service-mail-actions { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.service-notice-head strong { color:#653b36; font-size:11px; }
+.service-time, .service-help { color:#89958e; font-size:9px; }
+.service-notice p { color:#6f514b; font-size:11px; line-height:1.7; }
+.service-action { border:0; border-radius:7px; padding:9px 13px; font:700 10px 'DM Sans',sans-serif; cursor:pointer; }
+.service-action.accept { background:#16866e; color:#fff; }
+.service-action.decline { background:#f8e9e7; color:#a4473e; }
+.service-state { font-size:10px; font-weight:700; text-transform:uppercase; }
+.service-state.accepted { color:#16866e; }
+.service-state.declined { color:#a4473e; }
+.service-mail-form { display:grid; gap:8px; margin-top:15px; }
+.service-mail-form label { color:#69776f; font-size:9px; font-weight:800; letter-spacing:.8px; margin-top:7px; }
+.service-mail-form input, .service-mail-form textarea { width:100%; border:1px solid #dfe7e2; border-radius:8px; padding:11px 12px; background:#fbfcfb; color:#25332c; font:12px 'DM Sans',sans-serif; }
+.service-mail-form textarea { resize:vertical; line-height:1.65; }
+.service-mail-actions { justify-content:flex-start; margin-top:7px; }
+.service-help { line-height:1.6; margin:2px 0 0; }
+@media(max-width:720px) { .service-panel { padding:14px; } }
