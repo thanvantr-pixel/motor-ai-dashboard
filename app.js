@@ -19,7 +19,7 @@ function formatNumber(value, digits = 2) {
 // Thresholds are configurable here and should be validated against motor specifications.
 const SENSOR_LIMITS = {
   temperature: { warning: 35, critical: 45 },
-  vibration: { warning: 0.50, critical: 1.00 },
+  vibration: { warning: 0.50, critical: 2.00 },
   current: { warning: 2.60, critical: 3.00 },
   rpm: { critical: 3000 }
 };
@@ -277,6 +277,97 @@ function renderReadings(feeds) {
       </tr>
     `)
     .join('');
+}
+
+// V1.6 — critical-only service notifications and Gmail draft composer
+const SERVICE_STORAGE_KEY = 'circulink_service_requests_v16';
+
+function readServiceRequests() {
+  try { return JSON.parse(localStorage.getItem(SERVICE_STORAGE_KEY) || '[]'); }
+  catch { return []; }
+}
+
+function saveServiceRequests(items) {
+  localStorage.setItem(SERVICE_STORAGE_KEY, JSON.stringify(items.slice(-50)));
+}
+
+function findCriticalFault(reading) {
+  const checks = [
+    { name: 'Temperature', value: Number(reading.field1), limit: SENSOR_LIMITS.temperature.critical, unit: '°C' },
+    { name: 'Vibration', value: Number(reading.field2), limit: SENSOR_LIMITS.vibration.critical, unit: 'G' },
+    { name: 'Current', value: Number(reading.field3), limit: SENSOR_LIMITS.current.critical, unit: 'A' },
+    { name: 'RPM', value: Number(reading.field4), limit: SENSOR_LIMITS.rpm.critical, unit: 'RPM' }
+  ];
+  return checks.filter(item => Number.isFinite(item.value) && item.value > item.limit);
+}
+
+function checkCriticalServiceRequest(reading) {
+  const faults = findCriticalFault(reading);
+  if (!faults.length) return;
+  const key = String(reading.entry_id || reading.created_at);
+  const requests = readServiceRequests();
+  if (requests.some(item => item.key === key)) return;
+
+  requests.push({
+    key,
+    createdAt: reading.created_at,
+    faults,
+    readings: {
+      temperature: reading.field1,
+      vibration: reading.field2,
+      current: reading.field3,
+      rpm: reading.field4
+    },
+    status: 'pending'
+  });
+  saveServiceRequests(requests);
+  renderServiceRequests();
+  showToast('Critical condition detected. Service request created.');
+}
+
+function renderServiceRequests() {
+  const list = $('service-notifications');
+  if (!list) return;
+  const requests = readServiceRequests().slice().reverse();
+  if (!requests.length) {
+    list.innerHTML = '<p class="service-empty">No critical service notifications. Circulink will alert you only when a critical limit is exceeded.</p>';
+    return;
+  }
+
+  list.innerHTML = requests.map(item => {
+    const faultText = item.faults.map(f => `${f.name}: ${f.value} ${f.unit} (limit ${f.limit} ${f.unit})`).join('; ');
+    const actions = item.status === 'pending'
+      ? `<button class="service-action accept" data-service-action="accept" data-service-key="${item.key}">Accept</button><button class="service-action decline" data-service-action="decline" data-service-key="${item.key}">Decline</button>`
+      : `<span class="service-state ${item.status}">${item.status === 'accepted' ? 'Accepted' : 'Declined'}</span>`;
+    return `<article class="service-notice">
+      <div class="service-notice-head"><strong>Critical service request · MTR-001</strong><span class="service-time">${formatTime(item.createdAt)}</span></div>
+      <p>${faultText}</p><div class="service-notice-actions">${actions}</div>
+    </article>`;
+  }).join('');
+}
+
+function acceptServiceRequest(key) {
+  const requests = readServiceRequests();
+  const item = requests.find(request => request.key === key);
+  if (!item) return;
+  item.status = 'accepted';
+  saveServiceRequests(requests);
+  renderServiceRequests();
+  const faultText = item.faults.map(f => `${f.name}: ${f.value} ${f.unit} (critical limit: ${f.limit} ${f.unit})`).join('\\n');
+  $('service-subject').value = 'Critical Maintenance Request – MTR-001';
+  $('service-message').value = `Dear Service Team,\\n\\nCirculink has detected a critical condition in equipment MTR-001 (DC Gear Motor).\\n\\nDetected condition:\\n${faultText}\\n\\nLatest sensor readings:\\nTemperature: ${item.readings.temperature} °C\\nVibration: ${item.readings.vibration} G\\nCurrent: ${item.readings.current} A\\nRPM: ${item.readings.rpm}\\n\\nRecorded at: ${formatTime(item.createdAt)}\\n\\nPlease inspect the equipment and advise on the required maintenance.\\n\\nRegards,\\nCirculink Monitoring System`;
+  $('service-mail-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function openGmailDraft() {
+  const to = $('service-recipient').value.trim();
+  const subject = $('service-subject').value.trim();
+  const body = $('service-message').value;
+  const url = 'https://mail.google.com/mail/?view=cm&fs=1'
+    + '&to=' + encodeURIComponent(to)
+    + '&su=' + encodeURIComponent(subject)
+    + '&body=' + encodeURIComponent(body);
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 // Fetch live ThingSpeak data
