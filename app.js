@@ -288,7 +288,7 @@ function readServiceRequests() {
 }
 
 function saveServiceRequests(items) {
-  localStorage.setItem(SERVICE_STORAGE_KEY, JSON.stringify(items.slice(-10)));
+  localStorage.setItem(SERVICE_STORAGE_KEY, JSON.stringify(items.slice(-5)));
 }
 
 function findCriticalFault(reading) {
@@ -328,7 +328,7 @@ function checkCriticalServiceRequest(reading) {
 function renderServiceRequests() {
   const list = $('service-notifications');
   if (!list) return;
-  const requests = readServiceRequests().slice(-10).reverse();
+  const requests = readServiceRequests().slice(-5).reverse();
   if (!requests.length) {
     list.innerHTML = '<p class="service-empty">No critical service notifications. Circulink will alert you only when a critical limit is exceeded.</p>';
     return;
