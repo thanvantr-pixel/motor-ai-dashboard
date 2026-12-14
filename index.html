@@ -48,8 +48,7 @@
     <a class="nav-item" href="#analytics">⌁ &nbsp; Analytics</a>
     <a class="nav-item" href="#readings">▤ &nbsp; Readings</a>
     <a class="nav-item" href="#ai-analysis">✧ &nbsp; AI Insights</a>
-    <a class="nav-item" id="nav-service-center" href="#service-center">✉ &nbsp; Service Center</a>
-    <a class="nav-item" id="nav-mail-service" href="#mail-service">✎ &nbsp; Mail Service</a>
+    <a class="nav-item" href="#service-center">✉ &nbsp; Service Center</a>
 
     <div class="sidebar-bottom">
       <div class="device-mini">
@@ -63,7 +62,7 @@
     </div>
   </aside>
 
-  <main class="main-content" id="main-content">
+  <main class="main-content" id="top">
 
     <header class="topbar">
       <div>
@@ -238,13 +237,11 @@
         <span class="live-label">● CRITICAL ONLY</span>
       </div>
       <section class="panel service-panel">
-        <div class="panel-heading"><div><h3>Service Notifications</h3><p class="muted">Only critical events appear here. The latest 5 accepted or declined requests are retained on this device.</p></div><span class="chart-tag amber-tag">MTR-001</span></div>
+        <div class="panel-heading"><div><h3>Service Notifications</h3><p class="muted">Only critical events appear here. The latest 10 accepted or declined requests are retained on this device.</p></div><span class="chart-tag amber-tag">MTR-001</span></div>
         <div id="service-notifications" class="service-notifications"><p class="service-empty">Loading service notifications…</p></div>
       </section>
-    </section>
-
-          <section class="panel service-panel" id="service-mail-panel" class="panel service-panel mail-service-page" hidden>
-        <div class="panel-heading"><div><h2>Mail Service</h2><p class="muted">Accept a service request to prefill an email, then review it in Gmail.</p></div><span class="chart-tag cyan-tag">GMAIL</span></div>
+      <section class="panel service-panel" id="service-mail-panel">
+        <div class="panel-heading"><div><h3>Draft Service Mail</h3><p class="muted">Accept a service request to prefill an email, then review it in Gmail.</p></div><span class="chart-tag cyan-tag">GMAIL</span></div>
         <div class="service-mail-form">
           <label for="service-recipient">TO (GMAIL ADDRESS)</label>
           <input id="service-recipient" type="email" placeholder="technician@example.com">
@@ -256,6 +253,7 @@
           <p class="service-help">Gmail opens with the draft filled in. Review it and press Send in Gmail. After sending, return here and use Clear mail to reset the fields. Circulink cannot verify Gmail delivery automatically.</p>
         </div>
       </section>
+    </section>
 
     <section class="panel readings-panel" id="readings">
       <div class="panel-heading">
