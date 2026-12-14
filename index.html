@@ -16,7 +16,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
   <script defer src="/app.js"></script>
-  <!-- Circulink V1.5 administrator authentication enabled -->
+  <!-- Circulink V1.6 critical service notifications and Gmail drafts -->
 </head>
 
 <body>
@@ -48,6 +48,7 @@
     <a class="nav-item" href="#analytics">⌁ &nbsp; Analytics</a>
     <a class="nav-item" href="#readings">▤ &nbsp; Readings</a>
     <a class="nav-item" href="#ai-analysis">✧ &nbsp; AI Insights</a>
+    <a class="nav-item" href="#service-center">✉ &nbsp; Service Center</a>
 
     <div class="sidebar-bottom">
       <div class="device-mini">
@@ -57,7 +58,7 @@
           <small id="side-status">Waiting for data</small>
         </div>
       </div>
-      <small class="side-foot">INDUSTRIAL MONITORING · V1.5</small>
+      <small class="side-foot">INDUSTRIAL MONITORING · V1.6</small>
     </div>
   </aside>
 
@@ -228,6 +229,30 @@
           Your AI-generated equipment analysis will appear here.
         </div>
       </div>
+    </section>
+
+    <section class="service-center" id="service-center">
+      <div class="section-heading">
+        <div><h2>Service Center</h2><p class="muted">Critical-condition notifications and maintenance communication</p></div>
+        <span class="live-label">● CRITICAL ONLY</span>
+      </div>
+      <section class="panel service-panel">
+        <div class="panel-heading"><div><h3>Service Notifications</h3><p class="muted">Requests appear only when a sensor exceeds its critical threshold.</p></div><span class="chart-tag amber-tag">MTR-001</span></div>
+        <div id="service-notifications" class="service-notifications"><p class="service-empty">Loading service notifications…</p></div>
+      </section>
+      <section class="panel service-panel" id="service-mail-panel">
+        <div class="panel-heading"><div><h3>Draft Service Mail</h3><p class="muted">Accept a service request to prefill an email, then review it in Gmail.</p></div><span class="chart-tag cyan-tag">GMAIL</span></div>
+        <div class="service-mail-form">
+          <label for="service-recipient">TO (GMAIL ADDRESS)</label>
+          <input id="service-recipient" type="email" placeholder="technician@example.com">
+          <label for="service-subject">SUBJECT</label>
+          <input id="service-subject" type="text" value="Maintenance Request – MTR-001">
+          <label for="service-message">MESSAGE</label>
+          <textarea id="service-message" rows="9" placeholder="Accept a critical service request to prepare the email draft…"></textarea>
+          <div class="service-mail-actions"><button class="service-action accept" id="send-service-mail" type="button">Open draft in Gmail</button></div>
+          <p class="service-help">Gmail opens with the draft filled in. Review it and press Send in Gmail. Circulink never sends email automatically.</p>
+        </div>
+      </section>
     </section>
 
     <section class="panel readings-panel" id="readings">
