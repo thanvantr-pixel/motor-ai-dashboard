@@ -281,6 +281,7 @@ function renderReadings(feeds) {
 
 // V1.6 — critical-only service notifications and Gmail draft composer
 const SERVICE_STORAGE_KEY = 'circulink_service_requests_v16';
+const SERVICE_CLEARED_KEYS = 'circulink_service_cleared_v16';
 
 function readServiceRequests() {
   try { return JSON.parse(localStorage.getItem(SERVICE_STORAGE_KEY) || '[]'); }
@@ -306,7 +307,9 @@ function checkCriticalServiceRequest(reading) {
   if (!faults.length) return;
   const key = String(reading.entry_id || reading.created_at);
   const requests = readServiceRequests();
-  if (requests.some(item => item.key === key)) return;
+  let clearedKeys = [];
+  try { clearedKeys = JSON.parse(localStorage.getItem(SERVICE_CLEARED_KEYS) || '[]'); } catch {}
+  if (requests.some(item => item.key === key) || clearedKeys.includes(key)) return;
 
   requests.push({
     key,
@@ -323,6 +326,17 @@ function checkCriticalServiceRequest(reading) {
   saveServiceRequests(requests);
   renderServiceRequests();
   showToast('Critical condition detected. Service request created.');
+}
+
+function clearServiceNotifications() {
+  const requests = readServiceRequests();
+  let clearedKeys = [];
+  try { clearedKeys = JSON.parse(localStorage.getItem(SERVICE_CLEARED_KEYS) || '[]'); } catch {}
+  const keys = requests.map(item => item.key);
+  localStorage.setItem(SERVICE_CLEARED_KEYS, JSON.stringify([...new Set([...clearedKeys, ...keys])].slice(-100)));
+  saveServiceRequests([]);
+  renderServiceRequests();
+  showToast('Service notifications cleared.');
 }
 
 function renderServiceRequests() {
@@ -569,6 +583,7 @@ function startDashboard() {
 
   createCharts();
   renderServiceRequests();
+  $('clear-service-notifications').addEventListener('click', clearServiceNotifications);
   $('service-notifications').addEventListener('click', event => {
     const button = event.target.closest('[data-service-action]');
     if (!button) return;
